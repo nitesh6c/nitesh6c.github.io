@@ -1,61 +1,299 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070707" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="DELIVREPARCHRIST, L’Évangélisation par la Musique. Albums et singles chrétiens.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DELIVREPARCHRIST">
-<meta name="mobile-web-app-capable" content="yes">
-<title>DELIVREPARCHRIST · Musique chrétienne</title>
-<link rel="icon" href="./assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="./styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tradoor - Open-Source Crypto Trading Terminal for Windows</title>
+<meta name="description" content="tradoor is an open-source crypto trading terminal that runs in your browser. Charts, order book heatmap, DOM, footprint, TPO market profile and order flow from 26 exchanges, indicator alerts, backtests, Frost Script indicators, a trading journal and paper trading.">
+<meta name="keywords" content="backtesting, binance, bybit, candlestick chart, crypto trading, cryptocurrency, footprint chart, hyperliquid, liquidations, market profile, order flow, paper trading, rust, solidjs, technical analysis, tpo, trading journal, trading terminal, webassembly, webgl2">
+<meta name="author" content="tradoor">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://github.com/nitesh6c/tradoor">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tradoor - Open-Source Crypto Trading Terminal for Windows">
+<meta property="og:description" content="A professional crypto trading terminal in your browser: order flow, footprint charts, TPO market profile, heatmaps, alerts, backtests and paper trading across 26 exchanges.">
+<meta property="og:url" content="https://github.com/nitesh6c/tradoor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tradoor - Open-Source Crypto Trading Terminal">
+<meta name="twitter:description" content="Charts, order book heatmap, DOM, footprint, TPO market profile and order flow from 26 exchanges. Free and open source.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "tradoor",
+  "operatingSystem": "Windows",
+  "applicationCategory": "FinanceApplication",
+  "description": "Open-source crypto trading terminal in the browser with charts, order book heatmap, DOM, footprint, TPO market profile, order flow, alerts, backtests and paper trading.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://github.com/nitesh6c/tradoor/releases"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f7f8fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 22px 80px 22px;
+  }
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 0 0 18px 0;
+    color: #12161f;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin: 46px 0 14px 0;
+    color: #12161f;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #12161f;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  a { color: #4f46e5; }
+  .lead {
+    font-size: 1.1rem;
+    color: #454c5c;
+    margin-bottom: 28px;
+  }
+  .button {
+    display: inline-block;
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5a6 100%);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 16px 34px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.36);
+  }
+  .button-wrap { margin: 8px 0 10px 0; }
+  .button-note { font-size: 0.92rem; color: #6b7280; margin-top: 10px; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e6e8ef;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: 0 4px 16px rgba(18, 22, 31, 0.06);
+    margin-bottom: 20px;
+  }
+  .steps li { margin-bottom: 14px; }
+  .badge-row { margin-bottom: 26px; }
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #3730a3;
+    background: #e9e8fd;
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin: 0 8px 8px 0;
+  }
+  .highlight {
+    background: #fff7e6;
+    border-left: 4px solid #f0a020;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .divider {
+    height: 1px;
+    background: #e6e8ef;
+    border: none;
+    margin: 44px 0;
+  }
+  footer {
+    margin-top: 56px;
+    font-size: 0.9rem;
+    color: #6b7280;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .page { padding: 32px 16px 64px 16px; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.25rem; margin-top: 36px; }
+    .button { display: block; text-align: center; padding: 15px 20px; }
+    .card { padding: 20px 18px; }
+  }
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="#accueil" aria-label="DELIVREPARCHRIST, accueil"><img src="./assets/logo-delivreparchrist.svg" alt="DELIVREPARCHRIST, L’Évangélisation par la Musique" width="1033" height="211"></a>
-    <button class="icon-btn" id="searchBtn" aria-label="Rechercher" aria-expanded="false" aria-controls="searchBar">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    </button>
+<main class="page">
+
+  <h1>🕯️ tradoor - Your Crypto Trading Terminal, In Your Browser</h1>
+
+  <p class="lead">tradoor is a free, open-source trading terminal for cryptocurrency. It runs inside your web browser, so you get professional charts, order flow views and market data from 26 exchanges without installing a heavy desktop suite. It is built with Rust, WebAssembly and WebGL2 for fast, smooth charts even on an ordinary computer.</p>
+
+  <div class="badge-row">
+    <span class="badge">Open Source</span>
+    <span class="badge">26 Exchanges</span>
+    <span class="badge">Paper Trading</span>
+    <span class="badge">No Subscription</span>
   </div>
-</header>
 
-<main id="app" class="wrap" tabindex="-1"></main>
+  <div class="button-wrap">
+    <a class="button" href="https://github.com/nitesh6c/tradoor/releases" target="_blank" rel="noopener">⬇️ Get tradoor for Windows</a>
+  </div>
+  <p class="button-note">Visit this link to download the application.</p>
 
-<footer class="footer">
-  <p>© <span id="year"></span> DELIVREPARCHRIST · Tous droits réservés</p>
-  <p>Catalogue de démonstration</p>
-</footer>
+  <h2>📖 What Is tradoor?</h2>
 
-<nav class="mobile-nav" aria-label="Navigation principale">
-  <a href="#accueil" data-route="accueil">
-    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H5V10"/><path d="M9 20v-6h6v6"/></svg><span>Accueil</span></a>
-  <a href="#boutique" data-route="boutique">
-    <svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5L3 9Z"/><path d="M8 9 12 3l4 6"/></svg><span>Boutique</span></a>
-  <a href="#bibliotheque" data-route="bibliotheque">
-    <svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Bibliothèque</span></a>
-  <a href="#panier" data-route="panier">
-    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b class="count" id="cartCount" hidden>0</b></a>
-  <a href="#compte" data-route="compte">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.7-3.7 3.2-5.5 7.5-5.5s6.8 1.8 7.5 5.5"/></svg><span>Compte</span></a>
-</nav>
+  <p>Most trading platforms try to do everything and end up slow, expensive, or locked behind a monthly fee. tradoor takes a different approach. It is a single browser-based terminal that focuses on the tools serious traders actually use every day: reading order flow, spotting where buyers and sellers are aggressive, and understanding where price has spent its time.</p>
 
-<div class="install" id="installBox" hidden>
-  <p id="installText"></p>
-  <button class="btn btn-primary" id="installBtn" hidden>Installer</button>
-  <button class="icon-btn" id="installClose" aria-label="Fermer">×</button>
-</div>
+  <p>Because the heavy lifting is done in Rust and WebAssembly and the drawing is handled by WebGL2, tradoor stays responsive while displaying thousands of data points at once. You do not need a programming background or a powerful workstation to use it. If you can open a web browser and download a file from GitHub, you can run tradoor.</p>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase-config.js"></script>
-<script src="./app.js" defer></script>
+  <p>tradoor is completely open source. There is no subscription, no account requirement, and no hidden data collection. You connect it to the exchanges you already use and it reads public market data to build its charts.</p>
+
+  <h2>🧰 What You Can Do With It</h2>
+
+  <div class="card">
+    <h3>📊 Professional charting</h3>
+    <p>Clean candlestick charts with zooming, panning and timeframes, drawn by a WebGL2 engine so they stay smooth. Load multiple charts side by side and compare markets at a glance.</p>
+
+    <h3>🔥 Order book heatmap and DOM</h3>
+    <p>The heatmap shows you where the large resting orders sit in the order book and how they shift over time. The DOM view shows live bids and asks so you can watch liquidity appear and disappear in real time.</p>
+
+    <h3>👣 Footprint and order flow</h3>
+    <p>Footprint charts break each candle into the trades that made it, showing buy volume against sell volume at every price level. This helps you see whether a move was driven by aggressive buyers or aggressive sellers.</p>
+
+    <h3>🏔️ TPO market profile</h3>
+    <p>Market profile groups price by time rather than by volume, revealing the value areas and balance points that price keeps returning to. Combined with order flow, it gives a strong picture of market structure.</p>
+
+    <h3>🌐 26 exchanges and liquidations</h3>
+    <p>tradoor pulls data from a wide range of exchanges, including popular venues such as Binance, Bybit and Hyperliquid. Liquidation data is displayed so you can see where leveraged positions were forced out.</p>
+
+    <h3>🔔 Alerts to Telegram, Discord or push</h3>
+    <p>Set an alert on any indicator and have it delivered to Telegram, Discord, or as a browser push notification. You do not need to stare at the screen all day.</p>
+
+    <h3>🧪 Backtests and paper trading</h3>
+    <p>Test an idea against historical data before risking real money, then practise it live in paper trading mode to build confidence in the strategy.</p>
+
+    <h3>🧬 Your own indicators in Frost Script</h3>
+    <p>Frost Script is tradoor's built-in language for writing custom indicators. If you want something that is not included, you can build it yourself without leaving the application.</p>
+
+    <h3>📓 Trading journal</h3>
+    <p>Record your trades, your reasoning and your results in one place so you can look back and see which setups actually worked.</p>
+  </div>
+
+  <h2>⬇️ Download and Setup on Windows</h2>
+
+  <p>Getting tradoor onto a Windows computer takes only a couple of minutes. There is nothing to compile and no developer tools to install.</p>
+
+  <ol class="steps">
+    <li><strong>Open the download page.</strong> Visit <a href="https://github.com/nitesh6c/tradoor/releases" target="_blank" rel="noopener">https://github.com/nitesh6c/tradoor/releases</a> in your browser.</li>
+    <li><strong>Pick the newest release.</strong> The releases page lists versions from newest to oldest. Always choose the release at the top of the list — it contains the latest fixes and features.</li>
+    <li><strong>Download the Windows files.</strong> Inside that release, look for the download section and save the files to your computer. Your browser will show the download progress in the top-right corner.</li>
+    <li><strong>Find the download folder.</strong> When the download finishes, open File Explorer and go to your <em>Downloads</em> folder. Everything you saved will be there.</li>
+    <li><strong>Start the application.</strong> Follow the instructions included with the release to open tradoor on your machine. Once it is running, your default browser will display the terminal.</li>
+  </ol>
+
+  <div class="highlight">
+    <p><strong>Simple rule to remember:</strong> the only place you should ever download tradoor from is the official releases page linked on this page. Avoid copying builds from chat groups, forums or file-sharing sites, because those copies cannot be verified.</p>
+  </div>
+
+  <p class="button-wrap">
+    <a class="button" href="https://github.com/nitesh6c/tradoor/releases" target="_blank" rel="noopener">⬇️ Visit this link to download the application</a>
+  </p>
+
+  <h2>🖥️ What Your Computer Needs</h2>
+
+  <ul>
+    <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit.</li>
+    <li><strong>Processor and memory:</strong> a modern dual-core processor and at least 4 GB of RAM. 8 GB is recommended if you like to keep many charts open at once.</li>
+    <li><strong>Graphics:</strong> a browser with WebGL2 enabled. Chrome, Edge, Firefox and Brave all support this out of the box on current versions.</li>
+    <li><strong>Browser:</strong> the latest version of Chrome, Edge, Firefox or Brave. Update your browser if charts look blank.</li>
+    <li><strong>Internet:</strong> a stable broadband connection, because market data is streamed live from the exchanges.</li>
+    <li><strong>Screen:</strong> a resolution of 1920×1080 or higher gives the charts room to breathe. tradoor works on smaller screens too, but you will scroll more.</li>
+  </ul>
+
+  <h2>🚀 Your First Five Minutes</h2>
+
+  <p>When tradoor opens for the first time you will see an empty workspace. Here is a comfortable order of operations for a new user.</p>
+
+  <ul>
+    <li><strong>Choose an exchange and a market.</strong> Open the market selector, pick an exchange from the list and then choose the trading pair you want to study. The chart appears immediately.</li>
+    <li><strong>Pick a chart type.</strong> Start with a regular candlestick chart. Once you are comfortable, switch to footprint or market profile to see the extra layer of information.</li>
+    <li><strong>Add the order book heatmap.</strong> Place it beside the chart so you can compare where liquidity is resting with where price is actually trading.</li>
+    <li><strong>Minimise your workspace.</strong> Remove panels you are not using. A clean layout is easier to read and keeps the terminal fast.</li>
+    <li><strong>Turn on paper trading.</strong> Practise placing orders without any real money involved while you learn where the buttons are.</li>
+  </ul>
+
+  <h2>🔔 Setting Up Alerts</h2>
+
+  <p>Alerts are the feature most people fall in love with first. Open any indicator's settings, choose the condition you care about, and then pick the delivery method. Telegram and Discord both require a short one-time connection to your account or server; browser push notifications only need permission from your browser. Once configured, you can close the tab and tradoor will still reach you when the condition triggers.</p>
+
+  <h2>🧬 Writing Indicators in Frost Script</h2>
+
+  <p>Frost Script is designed to be readable even if you have never written code before. An indicator is usually just a few lines: read a price series, calculate something, and draw the result. The editor inside tradoor shows errors as you type and lets you apply a change to the chart instantly. If you would rather not write anything, the built-in indicator library already covers the most common technical analysis tools.</p>
+
+  <h2>🧪 Backtesting and Paper Trading</h2>
+
+  <p>Backtesting replays historical market data so you can see how a rule would have performed in the past. Paper trading does the same thing but in real time, with live prices and simulated fills. Using both together is the most reliable way to find out whether an idea holds up before you commit real funds. Every paper trade can be sent straight to your journal for later review.</p>
+
+  <h2>📓 Keeping a Trading Journal</h2>
+
+  <p>The built-in journal stores your trades alongside your notes. Write down why you entered, what you expected and how you felt. Over weeks and months those notes become far more valuable than any single indicator, because they show you your own habits clearly.</p>
+
+  <h2>🛠️ Troubleshooting Common Problems</h2>
+
+  <h3>The page loads but the charts are blank</h3>
+  <p>Your browser may have hardware acceleration switched off. Open your browser settings, search for "hardware acceleration", switch it on, then restart the browser. Also confirm your browser is fully up to date.</p>
+
+  <h3>No market data appears</h3>
+  <p>Check your internet connection first, then confirm the exchange you selected is not undergoing maintenance. Some networks, such as office or school Wi-Fi, block the connections tradoor needs.</p>
+
+  <h3>The download will not start</h3>
+  <p>Disable any download manager extension temporarily and try again. If you are on a restricted network, try a different connection.</p>
+
+  <h3>Windows shows a security prompt when opening the files</h3>
+  <p>This is a standard Windows warning for software downloaded from the internet. Confirm you downloaded from the official releases page, then choose to keep and open the file.</p>
+
+  <h3>Everything feels slow</h3>
+  <p>Close chart panels you are not looking at, shut down unused browser tabs, and restart the browser. Footprint and heatmap views are the most demanding, so reduce the number of them you keep open at once.</p>
+
+  <h2>🙋 Getting Help and Contributing</h2>
+
+  <p>Because tradoor is open source, help comes directly from the project. If something behaves unexpectedly, open an issue on the repository and describe what you did, what you expected and what actually happened. Screenshots help enormously. Feature requests are welcome too — many of the tools in tradoor exist because a user asked for them.</p>
+
+  <p>Developers who want to contribute can clone the repository, read the build notes, and submit a pull request. Bug reports, documentation fixes and translations are just as valuable as new code. If you build an indicator in Frost Script that you think others would use, consider sharing it with the community.</p>
+
+  <h2>🔗 Quick Links</h2>
+
+  <ul>
+    <li><strong>Download:</strong> <a href="https://github.com/nitesh6c/tradoor/releases" target="_blank" rel="noopener">https://github.com/nitesh6c/tradoor/releases</a></li>
+    <li><strong>Source code:</strong> <a href="https://github.com/nitesh6c/tradoor" target="_blank" rel="noopener">https://github.com/nitesh6c/tradoor</a></li>
+    <li><strong>Report a problem:</strong> use the Issues tab on the repository</li>
+  </ul>
+
+  <footer>
+    tradoor is free and open-source software. Cryptocurrency trading carries risk; always test ideas in paper trading first.
+  </footer>
+
+</main>
 </body>
 </html>
